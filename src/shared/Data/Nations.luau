@@ -12,6 +12,7 @@ local Nations = {}
 Nations.list = {
 	{
 		tag = "VAL", name = "Valdren Crown", adjective = "Valdrenic",
+		desc = "An old western monarchy with wide farmland and a proud officer class.",
 		color = { 52, 84, 160 }, ideology = "Crown", major = true,
 		leader = "Queen Isolde IV",
 		anchor = { 0.24, 0.28 }, weight = 0.95, bias = { elevation = 0, moisture = 0.05 },
@@ -29,6 +30,7 @@ Nations.list = {
 	},
 	{
 		tag = "COR", name = "Corvalis Republic", adjective = "Corvalian",
+		desc = "A wealthy southern republic of merchants and shipyards, slow to arm.",
 		color = { 216, 168, 52 }, ideology = "Republic", major = true,
 		leader = "First Consul Amara Vey",
 		anchor = { 0.22, 0.68 }, weight = 1.0, bias = { elevation = -0.05, moisture = 0 },
@@ -46,6 +48,7 @@ Nations.list = {
 	},
 	{
 		tag = "IRN", name = "Ironmarch Collective", adjective = "Ironmarcher",
+		desc = "A northern workers' state built on mines and foundries.",
 		color = { 176, 40, 40 }, ideology = "Collective", major = true,
 		leader = "Chairman Teodor Brask",
 		anchor = { 0.78, 0.27 }, weight = 1.2, bias = { elevation = 0.1, moisture = 0 },
@@ -63,6 +66,7 @@ Nations.list = {
 	},
 	{
 		tag = "DRA", name = "Draskor Dominion", adjective = "Draskori",
+		desc = "A militarist empire in the east that dreams of uniting Varnholt by the sword.",
 		color = { 92, 92, 88 }, ideology = "Dominion", major = true,
 		leader = "Warlord-Regent Kael Vorn",
 		anchor = { 0.82, 0.74 }, weight = 1.45, bias = { elevation = 0, moisture = -0.2 },
@@ -80,6 +84,7 @@ Nations.list = {
 	},
 	{
 		tag = "LUN", name = "Lunesse", adjective = "Lunessian",
+		desc = "A small southern republic, rich in trade and fearful of its neighbours.",
 		color = { 150, 120, 196 }, ideology = "Republic", major = false,
 		leader = "President Odile Marchand",
 		anchor = { 0.44, 0.86 }, weight = 0.7, bias = { elevation = -0.05, moisture = 0.05 },
@@ -97,6 +102,7 @@ Nations.list = {
 	},
 	{
 		tag = "TER", name = "Teravin Highlands", adjective = "Teravine",
+		desc = "Hardy mountain clans guarding the passes at the heart of the continent.",
 		color = { 70, 140, 80 }, ideology = "Unaligned", major = false,
 		leader = "High Warden Bram Teller",
 		anchor = { 0.5, 0.42 }, weight = 0.72, bias = { elevation = 0.35, moisture = 0 },
@@ -114,6 +120,7 @@ Nations.list = {
 	},
 	{
 		tag = "FEN", name = "Fennmoor Free Cities", adjective = "Fennish",
+		desc = "A league of marsh cities that has never fielded a large army.",
 		color = { 46, 140, 140 }, ideology = "Unaligned", major = false,
 		leader = "Speaker Hendrik Aalst",
 		anchor = { 0.6, 0.6 }, weight = 0.72, bias = { elevation = -0.1, moisture = 0.3 },
@@ -131,6 +138,7 @@ Nations.list = {
 	},
 	{
 		tag = "KAL", name = "Kaltheim", adjective = "Kaltish",
+		desc = "A cold northern kingdom loyal to the old crowns.",
 		color = { 140, 196, 212 }, ideology = "Crown", major = false,
 		leader = "King Halvard II",
 		anchor = { 0.52, 0.1 }, weight = 0.72, bias = { elevation = 0.1, moisture = 0.1 },

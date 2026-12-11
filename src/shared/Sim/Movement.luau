@@ -3,7 +3,7 @@
 ]]
 
 local Config = require(script.Parent.Parent.Config)
-local Terrain = require(script.Parent.Parent.Data.Terrain)
+local Terrain = require(script.Parent.Parent.Data.TerrainTypes)
 local Pathfinding = require(script.Parent.Pathfinding)
 local Relations = require(script.Parent.Relations)
 local Military = require(script.Parent.Military)
@@ -32,6 +32,13 @@ function Movement.costFn(world, tag: string, strat: boolean)
 		end
 		return cost
 	end
+end
+
+-- Distance (km of progress) a division needs to enter province `nextId`.
+function Movement.moveNeed(world, div, nextId: number): number
+	local p = world.map.provinces[nextId]
+	local hostile = Relations.isAtWar(world, div.nation, p.controller)
+	return Config.PROVINCE_KM * Terrain[p.terrain].moveCost * (if hostile then Config.HOSTILE_MOVE_MULT else 1)
 end
 
 function Movement.orderMove(world, div, target: number, strat: boolean?, append: boolean?): (boolean, string?)
@@ -157,8 +164,7 @@ function Movement.hourly(world)
 			* (0.5 + 0.5 * div.supply)
 			* (1 + 0.05 * (st.infra - 3))
 		div.moveProgress += speed
-		local need = Config.PROVINCE_KM * Terrain[nextP.terrain].moveCost
-			* (if hostile then Config.HOSTILE_MOVE_MULT else 1)
+		local need = Movement.moveNeed(world, div, nextId)
 		if div.moveProgress >= need then
 			local oldLoc = div.location
 			div.location = nextId

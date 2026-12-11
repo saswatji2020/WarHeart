@@ -1,0 +1,5 @@
+std = "roblox-lite"
+
+[lints]
+shadowing = "allow"
+multiple_statements = "allow"

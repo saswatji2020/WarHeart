@@ -45,8 +45,23 @@ local function victoryCheck(world)
 			bestKey, best = k, s
 		end
 	end
-	local reason = nil
+	-- victory points the leading bloc took from nations outside it
+	local conquered = 0
 	if best / total >= Config.VICTORY_VP_SHARE then
+		for _, p in world.map.provinces do
+			local n = world.nations[p.owner]
+			local key = if n and n.faction then "F" .. n.faction else p.owner
+			if key == bestKey then
+				local first = world.nations[p.initialOwner]
+				local firstKey = if first and first.faction then "F" .. first.faction else p.initialOwner
+				if firstKey ~= bestKey then
+					conquered += p.vp + 0.2
+				end
+			end
+		end
+	end
+	local reason = nil
+	if best / total >= Config.VICTORY_VP_SHARE and conquered / total >= Config.VICTORY_CONQUEST_SHARE then
 		reason = "domination"
 	elseif world.day >= Config.END_DAY then
 		reason = "time"

@@ -117,5 +117,8 @@ Config.SURRENDER_PROVINCE_WEIGHT = 0.6 -- every province counts this much on top
 
 -- Victory ----------------------------------------------------------------------
 Config.VICTORY_VP_SHARE = 0.6 -- a faction holding this share of all victory points wins
+-- ...provided it took at least this share of all victory points in war, so
+-- allying alone cannot win the campaign
+Config.VICTORY_CONQUEST_SHARE = 0.1
 
 return Config

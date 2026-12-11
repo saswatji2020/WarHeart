@@ -8,7 +8,7 @@
 ]]
 
 local Config = require(script.Parent.Parent.Config)
-local Terrain = require(script.Parent.Parent.Data.Terrain)
+local Terrain = require(script.Parent.Parent.Data.TerrainTypes)
 local Relations = require(script.Parent.Relations)
 local Military = require(script.Parent.Military)
 local Movement = require(script.Parent.Movement)

@@ -126,9 +126,9 @@ local function chooseAgenda(world, nation, pers)
 			if a.owner then
 				score += 2
 			end
-			if pers.focus == "military" and string.sub(a.id, 1, 4) == "army" then
-				score += 2
-			elseif pers.focus == "industry" and string.sub(a.id, 1, 3) == "ind" then
+			local suits = (pers.focus == "military" and string.sub(a.id, 1, 4) == "army")
+				or (pers.focus == "industry" and string.sub(a.id, 1, 3) == "ind")
+			if suits then
 				score += 2
 			end
 			if score > bestScore then

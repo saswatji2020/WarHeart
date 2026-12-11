@@ -15,7 +15,7 @@
 
 local Config = require(script.Parent.Parent.Config)
 local NationsData = require(script.Parent.Parent.Data.Nations)
-local Terrain = require(script.Parent.Parent.Data.Terrain)
+local Terrain = require(script.Parent.Parent.Data.TerrainTypes)
 local Rng = require(script.Parent.Rng)
 local Noise = require(script.Parent.Noise)
 local Pathfinding = require(script.Parent.Pathfinding)
@@ -535,5 +535,7 @@ function MapGen.generate(seed: number?)
 		extent = { maxX, maxZ + R },
 	}
 end
+
+MapGen.cellNeighbors = cellNeighbors
 
 return MapGen
