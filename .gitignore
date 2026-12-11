@@ -1,0 +1,16 @@
+# Build output
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+!/build/.gitkeep
+sourcemap.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tool caches
+roblox.yml
